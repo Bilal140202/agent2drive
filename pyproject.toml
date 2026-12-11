@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent2drive"
-version = "0.4.1"
+version = "0.4.2"
 description = "One command connects an agent to Google Drive; one command per verified, reviewable upload (optional MCP server)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,6 +18,10 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Utilities",
 ]
 dependencies = ["cryptography>=41"]

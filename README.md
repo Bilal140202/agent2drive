@@ -1,10 +1,17 @@
 # agent2drive
 
+[![tests](https://github.com/Bilal140202/agent2drive/actions/workflows/tests.yml/badge.svg)](https://github.com/Bilal140202/agent2drive/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/agent2drive.svg)](https://pypi.org/project/agent2drive/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **One command connects an agent to your Google Drive. One command per upload. That's the whole product.**
 
 An agent writes files locally; you review them in Drive. No video-generation model, no stock footage, no public redirect server, no broad Drive access — just a narrow `drive.file` scope and a paste-back OAuth code.
 
 **Live site:** <https://bilal140202.github.io/agent2drive/>
+
+Requires Python 3.10 or newer. `rclone` is downloaded and verified by the tool itself; you do not install it.
 
 ## Install
 
@@ -21,6 +28,17 @@ curl -fsSL https://raw.githubusercontent.com/Bilal140202/agent2drive/main/instal
 ```
 
 See [AGENT_SETUP.md](AGENT_SETUP.md) for the exact prompt to give an agent; [skills/agent2drive/SKILL.md](skills/agent2drive/SKILL.md) is a drop-in skill for OpenCode/Claude-style agents.
+
+## The whole flow, in four commands
+
+```sh
+pipx install 'agent2drive[mcp]'
+agent2drive url                  # print the consent URL for the user
+agent2drive connect '<PASTED_URL>'   # exchange the single-use code
+agent2drive upload myproject ./video.mp4
+```
+
+Everything below explains the parts of that. If it worked, you do not need the rest.
 
 ## Connect (one time)
 
@@ -116,6 +134,18 @@ python3 -m pytest -q
 ```
 
 Tests cover pure logic plus injected-rclone failure paths (hash mismatch, missing hashes, collisions, retries, state replay, and the post-connect crash regression), and the MCP adapter with a live stdio handshake. CI also builds the wheel and sdist on every push.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `AUTH_MISSING` (exit 2) | No refresh token in `state/rclone/rclone.conf` | Run `agent2drive url` then `connect` again |
+| "Google hasn't verified this app" | The OAuth client is new or personal | Advanced → Go to rclone (unsafe) → Allow |
+| Browser shows `127.0.0.1:53682` refused to connect | Expected: the redirect only runs on the user's own machine | Copy the full address-bar URL and paste it back |
+| `connect` says the code is invalid | The code is single-use and expires in about ten minutes | Start again with `agent2drive url` |
+| Upload exits non-zero with `SIZE-ONLY` | Drive returned no hashes | Re-run; if it persists the file is on Drive but unverified, and the manifest says so |
+| Upload refuses to overwrite | Same-name uploads fail by default | Pass `--replace` if overwriting is intended |
+| Rate-limit errors from Google | Using rclone's shared public client | Set your own client with `agent2drive client <id> <secret>` |
 
 ## License
 

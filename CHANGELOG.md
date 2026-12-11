@@ -2,6 +2,15 @@
 
 All notable changes. Dates are UTC.
 
+## [0.4.2] - 2026-12-11
+
+### Changed
+- README: badges, a requirements line, the four-command quick path at the top, and a troubleshooting table covering the failures people actually hit (missing token, the unverified-app warning, the expected `127.0.0.1` connection failure, expired codes, `SIZE-ONLY`, overwrite refusal, rate limits).
+- `pyproject.toml`: Python 3.10 to 3.13 classifiers, so the PyPI sidebar states what the package supports.
+
+### Tests
+- CI now runs the suite on Python 3.10, 3.12 and 3.13 instead of 3.12 alone.
+
 ## [0.4.1] - 2026-11-21
 
 ### Changed

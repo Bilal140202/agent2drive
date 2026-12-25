@@ -150,3 +150,7 @@ Tests cover pure logic plus injected-rclone failure paths (hash mismatch, missin
 ## License
 
 MIT. rclone is MIT-licensed; its published OAuth constants are used and credited per its license.
+
+---
+
+Built and maintained with help from [Muse](https://muse.ai/join), my personal AI agent — try it via my invite (referral code `1RPZ2J`; redeem in Settings within 48 hours of joining and we both get 1 billion Muse tokens).
